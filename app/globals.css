@@ -1,0 +1,199 @@
+@import 'tailwindcss';
+@import 'tw-animate-css';
+@import 'shadcn/tailwind.css';
+
+@custom-variant dark (&:is(.dark *));
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+  --color-ink: var(--ink);
+  --color-paper: var(--paper);
+  --color-brand: var(--brand);
+  --color-brand-bright: var(--brand-bright);
+  --color-signal: var(--signal);
+  --color-surface: var(--surface);
+  --radius-sm: calc(var(--radius) * 0.6);
+  --radius-md: calc(var(--radius) * 0.8);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) * 1.4);
+  --radius-2xl: calc(var(--radius) * 1.8);
+  --radius-3xl: calc(var(--radius) * 2.2);
+  --radius-4xl: calc(var(--radius) * 2.6);
+  --font-sans: var(--font-manrope), ui-sans-serif, system-ui, sans-serif;
+  --font-display: var(--font-archivo), Impact, 'Arial Black', sans-serif;
+  --font-mono: ui-monospace, 'SFMono-Regular', Menlo, Consolas, monospace;
+}
+
+:root {
+  color-scheme: dark;
+
+  --ink: #070b14;
+  --paper: #f4f6fb;
+  --brand: #870903;
+  --brand-bright: #e90c00;
+  --signal: #ffd43b;
+  --destructive: #ff6b6b;
+
+  --background: var(--ink);
+  --foreground: var(--paper);
+  --surface: color-mix(in oklab, var(--paper) 6%, var(--ink));
+  --card: var(--surface);
+  --card-foreground: var(--paper);
+  --popover: color-mix(in oklab, var(--paper) 8%, var(--ink));
+  --popover-foreground: var(--paper);
+  --primary: var(--signal);
+  --primary-foreground: var(--ink);
+  --secondary: color-mix(in oklab, var(--paper) 10%, var(--ink));
+  --secondary-foreground: var(--paper);
+  --muted: color-mix(in oklab, var(--paper) 8%, var(--ink));
+  --muted-foreground: color-mix(in oklab, var(--paper) 64%, var(--ink));
+  --accent: var(--brand);
+  --accent-foreground: var(--paper);
+  --border: color-mix(in oklab, var(--paper) 14%, transparent);
+  --input: color-mix(in oklab, var(--paper) 18%, transparent);
+  --ring: var(--brand-bright);
+  --radius: 0.625rem;
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+
+  html {
+    scroll-behavior: smooth;
+  }
+
+  body {
+    @apply bg-background font-sans text-foreground antialiased;
+    font-feature-settings: 'ss01' on, 'cv11' on;
+  }
+
+  ::selection {
+    background: var(--signal);
+    color: var(--ink);
+  }
+
+  button,
+  a,
+  input,
+  select,
+  summary {
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  button:not(:disabled),
+  summary {
+    cursor: pointer;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    html {
+      scroll-behavior: auto;
+    }
+
+    *,
+    *::before,
+    *::after {
+      animation-duration: 0.001ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.001ms !important;
+      scroll-behavior: auto !important;
+    }
+  }
+}
+
+@layer utilities {
+  .cut-corner {
+    clip-path: polygon(0 0,
+        calc(100% - 1.15rem) 0,
+        100% 1.15rem,
+        100% 100%,
+        1.15rem 100%,
+        0 calc(100% - 1.15rem));
+  }
+
+  .cut-corner-sm {
+    clip-path: polygon(0 0,
+        calc(100% - 0.65rem) 0,
+        100% 0.65rem,
+        100% 100%,
+        0.65rem 100%,
+        0 calc(100% - 0.65rem));
+  }
+
+  .hud-grid {
+    background-image:
+      linear-gradient(to right, color-mix(in oklab, var(--paper) 5%, transparent) 1px, transparent 1px),
+      linear-gradient(to bottom, color-mix(in oklab, var(--paper) 5%, transparent) 1px, transparent 1px);
+    background-size: 64px 64px;
+  }
+
+  .dot-field {
+    background-image: radial-gradient(color-mix(in oklab, var(--ink) 20%, transparent) 1px,
+        transparent 1px);
+    background-size: 18px 18px;
+  }
+
+  .marquee-mask {
+    mask-image: linear-gradient(to right, transparent, black 6%, black 94%, transparent);
+  }
+}
+
+@media (max-width: 639px) {
+  .dialog-fullscreen {
+    clip-path: none;
+  }
+}
+
+.marquee-track {
+  width: max-content;
+  animation: marquee 34s linear infinite;
+}
+
+.marquee:hover .marquee-track {
+  animation-play-state: paused;
+}
+
+@keyframes marquee {
+  from {
+    transform: translateX(0);
+  }
+
+  to {
+    transform: translateX(-50%);
+  }
+}
+
+.barcode {
+  background-image: repeating-linear-gradient(to right,
+      var(--paper) 0,
+      var(--paper) 2px,
+      transparent 2px,
+      transparent 4px,
+      var(--paper) 4px,
+      var(--paper) 5px,
+      transparent 5px,
+      transparent 9px,
+      var(--paper) 9px,
+      var(--paper) 12px,
+      transparent 12px,
+      transparent 14px);
+}
