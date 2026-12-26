@@ -18,7 +18,7 @@ A single-page marketing site and **demo checkout flow** for a game top-up store.
 | Icons | `lucide-react` |
 | Animation helpers | `tw-animate-css` |
 | Analytics | `@vercel/analytics` (production only) |
-| Package manager | pnpm `12.3.4` (Node 24 recommended) |
+| Package manager | npm | (Node 24 recommended) |
 
 No environment variables are required to run the project.
 
@@ -27,15 +27,15 @@ No environment variables are required to run the project.
 ## Getting Started
 
 ```bash
-pnpm install
-pnpm dev        # http://localhost:3000
+npm install
+npm dev        # http://localhost:3000
 ```
 
 Other scripts:
 
 ```bash
-pnpm build      # production build
-pnpm start      # serve the production build
+npm build      # production build
+npm start      # serve the production build
 ```
 
 There are currently no `lint` or `test` scripts configured.
@@ -63,6 +63,8 @@ components/
   brand-mark.tsx           UPLINK logo mark
   topup-dialog.tsx         Multi-step top-up + demo checkout modal (the core interaction)
   order-history-dialog.tsx Modal listing completed demo orders for the session
+  Product.tsx              Single Top-up card layout
+  Header.tsx               Got in while I was merging old project done by me with new project done by v0
   ui/
     action.tsx             ActionButton + actionStyles (primary/secondary button system)
     button.tsx             shadcn-generated base Button (not currently used by the page)
@@ -199,8 +201,8 @@ Defined in `app/globals.css` with Tailwind v4's `@theme inline`. Components shou
 | --- | --- | --- |
 | `--ink` / `--background` | `#070b14` | Page and dark surfaces |
 | `--paper` / `--foreground` | `#f4f6fb` | Light text and light dialog surfaces |
-| `--brand` / `--accent` | `#3d5afe` | Primary blue accent |
-| `--brand-bright` / `--ring` | `#8da2ff` | Focus rings |
+| `--brand` / `--accent` | `#870903` | Primary Red accent |
+| `--brand-bright` / `--ring` | `#e90c00` | Focus rings |
 | `--signal` / `--primary` | `#ffd43b` | High-visibility yellow accent |
 | `--destructive` | `#ff6b6b` | Validation errors |
 
@@ -305,13 +307,3 @@ Before using this as a real store, the following must be built. They are intenti
 
 ---
 
-## Deployment
-
-Deployable to Vercel with zero configuration. Vercel Analytics only renders when `NODE_ENV === 'production'` and requires no setup in the Vercel dashboard. If you add secrets later, store them as environment variables in Vercel — never commit them (`.env*` is gitignored).
-
----
-
-## Repo
-
-- Base branch: `main` (single initial commit from v0)
-- Git remote: v0-managed repository (`v0-games-topup-website-frontend`)

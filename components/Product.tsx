@@ -21,7 +21,7 @@ const Product = ({ game, onSelectGame }: {
       aria-label={`Top up ${game.name}, packs from ${formatPrice(startingPrice(game))}`}
       className="group block w-80 rounded-[2px] text-left outline-none focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-signal"
     >
-      <span className="cut-corner block overflow-hidden border border-paper/10 bg-neutral-900 transition-all duration-300 group-hover:-translate-y-1.5 group-hover:border-brand-bright/60 group-hover:bg-paper/[0.06]">
+      <span className="cut-corner block overflow-hidden border border-paper/10 bg-neutral-900 transition-all duration-300 group-hover:-translate-y-1.5 group-hover:border-brand-bright/60 group-hover:bg-neutral-950">
         <span className="relative block aspect-[5/4] overflow-hidden">
           <Image
             src={game.image}

@@ -72,11 +72,11 @@ export function GameCatalog({
         </div>
 
         <div className="w-full relative overflow-hidden h-[600px]">
-          <div className="flex -space-x-[50%] md:-space-x-12 translate-y-28  absolute w-screen -translate-x-1/2 left-1/2 md:translate-x-40 w-fit scale-90 ">
+          <div className="flex -space-x-[50%] md:-space-x-12 translate-y-28  absolute -translate-x-1/2 left-1/2 w-screen md:w-fit ">
 
-            <div className="rounded-lg  z-10 hover:scale-105 hover:-translate-y-10  transition-all duration-300 ease-in"><Product game={GAMES[0]} onSelectGame={onSelectGame} /></div>
-            <div className="rounded-lg  z-20 scale-110 hover:scale-115 hover:-translate-y-10  transition-all duration-300 ease-in"><Product game={GAMES[1]} onSelectGame={onSelectGame} /></div>
-            <div className="rounded-lg  z-10 hover:scale-105 hover:-translate-y-10  transition-all duration-300 ease-in"><Product game={GAMES[2]} onSelectGame={onSelectGame} /></div>
+            <div className="rounded-lg  z-10 hover:z-30 hover:scale-105 hover:-translate-y-10  transition-all duration-300 ease-in"><Product game={GAMES[0]} onSelectGame={onSelectGame} /></div>
+            <div className="rounded-lg  z-20 hover:z-30 scale-110 hover:scale-115 hover:-translate-y-10  transition-all duration-300 ease-in"><Product game={GAMES[1]} onSelectGame={onSelectGame} /></div>
+            <div className="rounded-lg  z-10 hover:z-30 hover:scale-105 hover:-translate-y-10  transition-all duration-300 ease-in"><Product game={GAMES[2]} onSelectGame={onSelectGame} /></div>
           </div>
 
         </div>

@@ -38,7 +38,7 @@ export function Hero({
         className="hud-grid pointer-events-none absolute inset-0 opacity-70 [mask-image:linear-gradient(to_bottom,black,transparent_92%)]"
       />
 
-      <div className="relative mx-auto grid max-w-[1320px] gap-14 px-5 pb-16 pt-12 sm:pt-16 lg:grid-cols-12 lg:gap-10 lg:px-8 lg:pb-24 lg:pt-20">
+      <div className="relative mx-auto grid max-w-[1320px] gap-14 px-5 pb-16 pt-12 sm:pt-16 lg:grid-cols-12 lg:gap-10 lg:px-8 lg:pb-24">
         <div className="lg:col-span-7 lg:pr-4">
           <p className="inline-flex items-center gap-2.5 border border-signal/45 bg-signal/10 px-3 py-2 font-mono text-[10px] font-bold uppercase tracking-[0.2em] text-signal">
             <span className="relative flex size-2" aria-hidden="true">
@@ -48,7 +48,7 @@ export function Hero({
             Instant top-ups · online 24/7
           </p>
 
-          <h1 className="mt-6 font-display text-[clamp(3.25rem,8vw,7rem)] uppercase leading-[0.86] tracking-[-0.045em] text-paper">
+          <h1 className="mt-6 font-display text-[clamp(2.5rem,6vw,5.5rem)] uppercase leading-[0.86] tracking-[-0.045em] text-paper">
             Top up.
             <span className="block text-brand">Drop in.</span>
             <span className="block">Dominate.</span>
@@ -85,15 +85,15 @@ export function Hero({
           </ul>
         </div>
 
-        <div className="relative lg:col-span-5 mt-8">
-          <div className="relative mx-auto w-full max-w-[460px] pb-10 sm:pl-8 lg:ml-auto lg:mr-0">
+        <div className="relative lg:col-span-5 mt-8 md:mt-0">
+          <div className="relative mx-auto w-full max-w-[460px] pb-10 sm:pl-8 lg:pl-auto lg:mr-0">
             <div
               aria-hidden="true"
               className="absolute bottom-6 left-14 right-0 top-6 hidden border-2 border-brand sm:block"
             />
 
             <article className="cut-corner relative z-10 overflow-hidden border border-paper/15 bg-surface">
-              <div className="relative aspect-[4/5] overflow-hidden">
+              <div className="relative aspect-[4/5] md:aspect-[5/4] overflow-hidden">
                 <Image
                   src={featured.image}
                   alt=""
